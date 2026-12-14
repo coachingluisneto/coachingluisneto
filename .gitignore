@@ -6,3 +6,4 @@ data.db
 .vite
 .wrangler
 .dev.vars
+.env
