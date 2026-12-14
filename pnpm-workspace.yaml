@@ -5,3 +5,5 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@clawnify/app'
   - '@clawnify/routes'
+packages:
+  - '.'

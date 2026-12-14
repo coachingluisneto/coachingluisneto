@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler d1 execute open-trainer-db --local --file=src/server/schema.sql && concurrently -n ui,api -c cyan,green \"vite\" \"wrangler dev --port 8787\"",
+    "dev": "concurrently -n api,ui -c green,cyan \"npm run dev:api\" \"vite\"",
+    "dev:api": "esbuild src/server/dev-server.ts --bundle --platform=node --format=esm --packages=external --outfile=.local/dev-server.mjs --sourcemap && node .local/dev-server.mjs",
     "seed": "wrangler d1 execute open-trainer-db --local --file=src/server/schema.sql",
     "build": "vite build"
   },
